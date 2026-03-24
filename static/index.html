@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>MNIST Viewer</h1>
+    <button id="fetch-btn">Get Random Image</button>
+
+    <div id="pipeline" hidden>
+        <!-- Input image -->
+        <div class="stage" id="input-stage">
+            <h2>Input</h2>
+            <img id="digit-img" alt="MNIST digit">
+            <p class="label-hint">Label: <span id="label-text"></span></p>
+        </div>
+
+        <!-- Arrow into network -->
+        <div class="arrow" id="arrow-in">&rarr;</div>
+
+        <!-- Network diagram -->
+        <div class="stage" id="network-stage">
+            <h2>Network</h2>
+            <svg id="network-svg" viewBox="0 0 240 260" width="240" height="260">
+                <!-- Layer 1: 784 (show 6 nodes) -->
+                <g class="layer" id="layer-0"></g>
+                <!-- Layer 2: 128 (show 5 nodes) -->
+                <g class="layer" id="layer-1"></g>
+                <!-- Layer 3: 64 (show 4 nodes) -->
+                <g class="layer" id="layer-2"></g>
+                <!-- Layer 4: 10 (show 4 nodes) -->
+                <g class="layer" id="layer-3"></g>
+                <!-- Connections drawn by JS -->
+            </svg>
+            <button id="predict-btn" disabled>Send Through Network</button>
+        </div>
+
+        <!-- Arrow out of network -->
+        <div class="arrow" id="arrow-out">&rarr;</div>
+
+        <!-- Prediction output -->
+        <div class="stage" id="output-stage">
+            <h2>Prediction</h2>
+            <p id="prediction-text">?</p>
+            <p id="emoji"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

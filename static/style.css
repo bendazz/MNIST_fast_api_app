@@ -1,0 +1,126 @@
+body {
+    font-family: sans-serif;
+    text-align: center;
+    padding: 40px 20px;
+    background: #1a1a2e;
+    color: #eee;
+}
+
+h1 {
+    margin-bottom: 24px;
+}
+
+button {
+    font-size: 1.2rem;
+    padding: 12px 24px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background: #e94560;
+    color: white;
+}
+
+button:hover:not(:disabled) {
+    background: #c73650;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Pipeline layout */
+#pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stage {
+    background: #16213e;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 180px;
+}
+
+.stage h2 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+/* Input */
+#digit-img {
+    width: 160px;
+    height: 160px;
+    image-rendering: pixelated;
+    border: 2px solid #444;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
+.label-hint {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #888;
+}
+
+/* Arrows */
+.arrow {
+    font-size: 3rem;
+    color: #e94560;
+    user-select: none;
+}
+
+/* Network */
+#network-svg {
+    display: block;
+    margin: 0 auto 16px;
+}
+
+#network-svg circle {
+    fill: #0f3460;
+    stroke: #e94560;
+    stroke-width: 1.5;
+}
+
+#network-svg line {
+    stroke: #334;
+    stroke-width: 0.5;
+}
+
+#network-svg circle.active {
+    fill: #e94560;
+    transition: fill 0.15s;
+}
+
+#network-svg line.active {
+    stroke: #e94560;
+    stroke-width: 1.2;
+    transition: stroke 0.15s;
+}
+
+#predict-btn {
+    font-size: 1rem;
+    padding: 10px 18px;
+}
+
+/* Output */
+#prediction-text {
+    font-size: 4rem;
+    margin: 0;
+    min-height: 80px;
+    line-height: 80px;
+}
+
+#emoji {
+    font-size: 3rem;
+    min-height: 60px;
+    margin: 8px 0 0;
+}
